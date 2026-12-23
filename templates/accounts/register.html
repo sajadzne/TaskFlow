@@ -1,23 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow | Register</title>
-</head>
-<body>
-    <h1>Create your TaskFlow account</h1>
+{% extends "base.html" %}
 
-    <form method="post">
+{% block title %}Register | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="form-container auth-container">
+    <h1>Create Account</h1>
+    <p>Join TaskFlow and organize your work.</p>
+
+    <form method="post" class="task-form">
         {% csrf_token %}
+
         {{ form.as_p }}
 
-        <button type="submit">Create account</button>
+        <button type="submit" class="btn btn-primary">
+            Create Account
+        </button>
     </form>
 
-    <p>
+    <p class="auth-link">
         Already have an account?
-        <a href="{% url 'accounts:login' %}">Login</a>
+        <a href="{% url 'accounts:login' %}">Login here</a>
     </p>
-</body>
-</html>
+</div>
+{% endblock %}

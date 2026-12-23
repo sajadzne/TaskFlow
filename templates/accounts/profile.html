@@ -1,18 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow | Profile</title>
-</head>
-<body>
-    <h1>Welcome, {{ request.user.username }}!</h1>
+{% extends "base.html" %}
 
-    <p>Email: {{ request.user.email }}</p>
+{% block title %}My Profile | TaskFlow{% endblock %}
 
-    <form method="post" action="{% url 'accounts:logout' %}">
-        {% csrf_token %}
-        <button type="submit">Logout</button>
-    </form>
-</body>
-</html>
+{% block content %}
+<div class="form-container profile-container">
+    <h1>My Profile</h1>
+
+    <div class="profile-info">
+        <div>
+            <span>Username</span>
+            <h3>{{ request.user.username }}</h3>
+        </div>
+
+        <div>
+            <span>Email</span>
+            <h3>{{ request.user.email }}</h3>
+        </div>
+
+        <div>
+            <span>Date Joined</span>
+            <h3>{{ request.user.date_joined|date:"M d, Y" }}</h3>
+        </div>
+    </div>
+
+    <div class="profile-actions">
+        <a href="{% url 'tasks:task_list' %}" class="btn btn-primary">
+            My Tasks
+        </a>
+
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                Logout
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

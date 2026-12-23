@@ -1,4 +1,3 @@
-
 # Python
 __pycache__/
 *.py[cod]
@@ -9,24 +8,28 @@ __pycache__/
 venv/
 env/
 
-# Django
-db.sqlite3
-media/
-staticfiles/
-
-# Environment variables and secrets
+# Environment Variables
 .env
 .env.*
 !.env.example
 
-# Testing
-.pytest_cache/
-.coverage
-htmlcov/
+# Django
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+
+# User Uploaded Files
+media/
 
 # IDE
+.vscode/
 .idea/
 
-# OS
+# Operating System
 .DS_Store
 Thumbs.db
+
+# Test and Coverage
+.coverage
+htmlcov/
+.pytest_cache/
